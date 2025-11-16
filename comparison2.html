@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Comparison 2 - FUZZ_STYLE (19 samples)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #0a0a0a; color: #e0e0e0; padding: 20px; line-height: 1.6; }
+        nav { background: #1a1a2e; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        nav a { color: #b0b0b0; text-decoration: none; padding: 8px 15px; border-radius: 5px; transition: all 0.3s; }
+        nav a:hover { background: #667eea; color: white; }
+        .header { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 15px; margin-bottom: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+        .header h1 { font-size: 2.5em; margin-bottom: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header p { color: #b0b0b0; font-size: 1.1em; }
+        .test-info { background: #1a1a2e; padding: 25px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid #667eea; }
+        .test-info h2 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+        .workflow-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px; }
+        .workflow-spec { background: #252538; padding: 15px; border-radius: 8px; border: 1px solid #333; }
+        .workflow-spec h3 { color: #fff; margin-bottom: 10px; font-size: 1.1em; }
+        .workflow-spec p { color: #b0b0b0; font-size: 0.9em; margin: 5px 0; }
+        .comparison-grid { display: grid; gap: 40px; }
+        .comparison-item { background: #1a1a2e; border-radius: 15px; padding: 25px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+        .comparison-item h3 { color: #fff; margin-bottom: 15px; font-size: 1.3em; padding-bottom: 10px; border-bottom: 2px solid #333; }
+        .prompt-section { background: #252538; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid #667eea; }
+        .prompt-section h4 { color: #667eea; font-size: 0.9em; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .prompt-text { color: #d0d0d0; font-size: 0.95em; line-height: 1.6; font-family: 'Monaco', 'Courier New', monospace; }
+        .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .video-section { background: #252538; padding: 15px; border-radius: 10px; border: 2px solid transparent; transition: all 0.3s ease; }
+        .video-section:hover { border-color: #667eea; transform: translateY(-5px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3); }
+        .video-section h4 { margin-bottom: 12px; font-size: 1em; text-align: center; }
+        video { width: 100%; border-radius: 8px; background: #000; display: block; }
+        .video-info { margin-top: 10px; padding-top: 10px; border-top: 1px solid #333; font-size: 0.85em; color: #888; }
+        .job-counter { background: #667eea; color: white; padding: 8px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 15px; display: inline-block; }
+        @media (max-width: 1200px) { .video-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav style="background:#1a1a2e; padding:15px; margin-bottom:20px; border-radius:8px;">
+        <a href="/">Comparison 1 (SHINCHAN)</a> &nbsp;|&nbsp; 
+        <a href="/comparison2.html" style='font-weight:bold; color:#667eea;'>Comparison 2 (FUZZ)</a> &nbsp;|&nbsp; 
+        <a href="/comparison3.html">Comparison 3 (FUZZ→SHINCHAN)</a>
+    </nav>
+
+    <div class="header">
+        <h1>Comparison 2 - FUZZ_STYLE (19 samples)</h1>
+        <p>A100 vs v9 MULTI/PROGRESSIVE with FUZZ LoRA</p>
+    </div>
+
+    <div class="comparison-grid" id="comparisonGrid"></div>
+
+    <script src="comparison2/data.js?v=1761614906"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const results = TEST_RESULTS;
+            const jobIds = [...new Set(results.map(r => r.job_id))];
+            const grid = document.getElementById('comparisonGrid');
+
+            jobIds.forEach((jobId, index) => {
+                const jobResults = results.filter(r => r.job_id === jobId);
+                const metadata = A100_METADATA[jobId];
+
+                const item = document.createElement('div');
+                item.className = 'comparison-item';
+
+                const workflows = ["a100_current", "v9_multi", "v9_progressive"];
+                const workflowNames = {"a100_current": "A100 CURRENT", "v9_multi": "V9 MULTI", "v9_progressive": "V9 PROGRESSIVE"};
+
+                let videosHtml = '';
+                workflows.forEach(workflow => {
+                    const workflowUpper = workflow.toUpperCase();
+                    const result = jobResults.find(r => r.workflow.toUpperCase() === workflowUpper);
+                    if (result) {
+                        videosHtml += `
+                            <div class="video-section">
+                                <h4>${workflowNames[workflow] || workflow}</h4>
+                                <video controls loop autoplay muted>
+                                    <source src="comparison2/${workflow}/${jobId}_00001.mp4" type="video/mp4">
+                                </video>
+                                <div class="video-info">
+                                    <span>Time: ${result.generation_time}s</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                item.innerHTML = `
+                    <span class="job-counter">#${index + 1} / ${jobIds.length}</span>
+                    <h3>Job: ${jobId.substring(0, 8)}...</h3>
+                    ${metadata ? `
+                    <div class="prompt-section">
+                        <h4>Positive Prompt</h4>
+                        <p class="prompt-text">${metadata.prompt}</p>
+                    </div>
+                    <div class="prompt-section">
+                        <h4>Negative Prompt</h4>
+                        <p class="prompt-text">${metadata.negative_prompt}</p>
+                    </div>
+                    ` : ''}
+                    <div class="video-grid">
+                        ${videosHtml}
+                    </div>
+                `;
+
+                grid.appendChild(item);
+            });
+        });
+    </script>
+</body>
+</html>

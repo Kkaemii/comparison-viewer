@@ -1,0 +1,803 @@
+const TEST_RESULTS = [
+  {
+    "job_id": "629a33c7-d8c9-4fce-8863-aaf32d3674a1",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "629a33c7-d8c9-4fce-8863-aaf32d3674a1",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 매점 앞 풍경. 햇살이 부서지는 오후, 학생들 줄 서 있는 모습. 흐린 날씨, 낡은 매점 간판. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "f09f8941-5ef6-45bc-b8d3-979573cf3f7f",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "f09f8941-5ef6-45bc-b8d3-979573cf3f7f",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 반짝이는 동전을 수연에게 보여주며 활짝 웃는 모습. 학교 교복, 밝은 표정, 햇빛에 반사되는 동전. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 팔짱을 낀 채 민재의 동전을 흥미로운 표정으로 바라보는 시선. 긴 갈색 머리, 살짝 미소짓는 입술. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "매점 안, 간식을 사기 위해 줄 선 학생들의 뒷모습. 좁은 공간, 다양한 간식 포장지. 흐릿한 배경. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "aea015a4-1b1d-46c5-be9b-73f3f16b586b",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "aea015a4-1b1d-46c5-be9b-73f3f16b586b",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 반짝이는 동전을 들고 수연에게 건네는 동작. 깨끗한 손, 섬세한 손가락, 빛 반사. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "b97ec7e5-4cfc-493a-89a7-e20ae21118a4",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "b97ec7e5-4cfc-493a-89a7-e20ae21118a4",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 눈, 동전을 바라보는 호기심 가득한 표정. 깊은 갈색 눈동자, 반짝이는 동경의 빛. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "a3b630a0-11ac-4ec0-89d4-2425aaf93be6",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "a3b630a0-11ac-4ec0-89d4-2425aaf93be6",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 운동장, 민재와 수연이 칠판 앞에 앉아 동전 실험을 준비하는 넓은 전경. 칠판에 ‘10번의 실험’이라고 희미하게 쓰여 있다. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "4348520b-4404-4a6b-80eb-29636518ceed",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "4348520b-4404-4a6b-80eb-29636518ceed",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손이 동전을 공중으로 던지는 순간. 손가락과 동전의 궤적이 선명하게 포착된 역동적인 동작. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "648a8b70-c445-43c2-88fe-e3e0662ccb32",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "648a8b70-c445-43c2-88fe-e3e0662ccb32",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 시선이 동전이 착지하는 순간을 향하며, 칠판에 펜으로 ‘앞면’ 또는 ‘뒷면’을 기록하는 손. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "2b28c858-a9e3-42d3-8962-53cebbc4efe0",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "2b28c858-a9e3-42d3-8962-53cebbc4efe0",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "던져진 동전들이 흩어져 운동장 바닥에 뒹굴고, 그 주변에 쌓인 동전 더미의 흐릿한 모습.  글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "미래적인 실험실 내부, 빠르게 작동하는 자동 동전 던지기 기계의 전체 모습. 기계 주변 공간이 넓게 보임. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "cf120ba2-8722-434c-af43-55bb332454dd",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "cf120ba2-8722-434c-af43-55bb332454dd",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 멍한 표정, 동전 던지기 기계의 작동을 응시하는 그의 시선. 어깨부터 머리까지 보여줌. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 얼굴, 그래프를 분석하며 미세하게 집중하는 표정. 눈동자와 뺨에 초점을 맞춤. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "29af943d-3439-4f49-a458-70e4db9f5918",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "29af943d-3439-4f49-a458-70e4db9f5918",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "기계의 화면, 실시간으로 표시되는 앞면/뒷면 숫자와 \"50: 50\" 이라는 글자."
+  },
+  {
+    "job_id": "2997ffce-9b5d-4ace-bbe1-0dd050107991",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "2997ffce-9b5d-4ace-bbe1-0dd050107991",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "복권 판매대 앞, 햇살이 비추는 활기찬 거리 풍경. 다양한 사람들이 복권을 구매하고 있다. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "21920559-5d56-411a-aa2b-916b842dff9d",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "21920559-5d56-411a-aa2b-916b842dff9d",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "하늘에서 떨어지는 빛나는 동전들, 따뜻한 햇살과 어우러져 환하게 웃고 있는 민재가 복권 판매대에 있다."
+  },
+  {
+    "job_id": "efcbd2a1-3666-43ef-9630-a28e99a27b3f",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "efcbd2a1-3666-43ef-9630-a28e99a27b3f",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 복권 한 장을 손에 쥐고 망설이는 모습. 주변 사람들과 대비되는 불안한 표정. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "0e73c656-1a71-4fc2-8841-09d585c8b0d1",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "0e73c656-1a71-4fc2-8841-09d585c8b0d1",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 민재의 어깨에 손을 올리고 그의 표정을 걱정스럽게 살피는 따뜻한 시선. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e",
+    "workflow": "A100_CURRENT",
+    "prompt_id": "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e",
+    "status": "completed",
+    "generation_time": 0.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 복권의 QR코드를 가볍게 쓸어보며 망설이는 표정. 불안함과 기대감이 교차한다. 글자 없음, 텍스트 없음, 문자 없음"
+  },
+  {
+    "job_id": "629a33c7-d8c9-4fce-8863-aaf32d3674a1",
+    "workflow": "V9_MULTI",
+    "prompt_id": "ce1dfcac-b56c-4edf-87a7-1dad24cd57cc",
+    "status": "completed",
+    "generation_time": 18.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 매점 앞 풍경. 햇살이 부서지는 오후, 학생들 줄 서 있는 모습. 흐린 날씨, 낡은 ..."
+  },
+  {
+    "job_id": "629a33c7-d8c9-4fce-8863-aaf32d3674a1",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "3f468c63-2d53-4e46-b6b1-f2d0f8ba20f6",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 매점 앞 풍경. 햇살이 부서지는 오후, 학생들 줄 서 있는 모습. 흐린 날씨, 낡은 ..."
+  },
+  {
+    "job_id": "f09f8941-5ef6-45bc-b8d3-979573cf3f7f",
+    "workflow": "V9_MULTI",
+    "prompt_id": "db709fd0-002c-4441-b006-9e1e78eb4349",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 반짝이는 동전을 수연에게 보여주며 활짝 웃는 모습. 학교 교복, 밝은 표정, 햇빛에..."
+  },
+  {
+    "job_id": "f09f8941-5ef6-45bc-b8d3-979573cf3f7f",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "b27df0b9-4b77-4750-ab07-226ab532ea37",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 반짝이는 동전을 수연에게 보여주며 활짝 웃는 모습. 학교 교복, 밝은 표정, 햇빛에..."
+  },
+  {
+    "job_id": "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58",
+    "workflow": "V9_MULTI",
+    "prompt_id": "a90a539e-5538-4974-848f-820c881b5e88",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 팔짱을 낀 채 민재의 동전을 흥미로운 표정으로 바라보는 시선. 긴 갈색 머리, 살짝..."
+  },
+  {
+    "job_id": "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "88eedcaa-763d-48ad-b45d-378ffabec86d",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 팔짱을 낀 채 민재의 동전을 흥미로운 표정으로 바라보는 시선. 긴 갈색 머리, 살짝..."
+  },
+  {
+    "job_id": "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5",
+    "workflow": "V9_MULTI",
+    "prompt_id": "aba10ef3-273e-444c-ad16-ec4287f77200",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "매점 안, 간식을 사기 위해 줄 선 학생들의 뒷모습. 좁은 공간, 다양한 간식 포장지. 흐..."
+  },
+  {
+    "job_id": "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "1c359a1b-03fd-4940-8aa5-c393f6418ab8",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "매점 안, 간식을 사기 위해 줄 선 학생들의 뒷모습. 좁은 공간, 다양한 간식 포장지. 흐..."
+  },
+  {
+    "job_id": "aea015a4-1b1d-46c5-be9b-73f3f16b586b",
+    "workflow": "V9_MULTI",
+    "prompt_id": "c26e4f71-ddce-4a73-b7e3-482723e82cdc",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 반짝이는 동전을 들고 수연에게 건네는 동작. 깨끗한 손, 섬세한 손가락, 빛 ..."
+  },
+  {
+    "job_id": "aea015a4-1b1d-46c5-be9b-73f3f16b586b",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "4ea6fd46-fb80-45d4-966b-7a4ec859f4da",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 반짝이는 동전을 들고 수연에게 건네는 동작. 깨끗한 손, 섬세한 손가락, 빛 ..."
+  },
+  {
+    "job_id": "b97ec7e5-4cfc-493a-89a7-e20ae21118a4",
+    "workflow": "V9_MULTI",
+    "prompt_id": "81360e9b-4480-46fc-96b0-16fc87296fdd",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 눈, 동전을 바라보는 호기심 가득한 표정. 깊은 갈색 눈동자, 반짝이는 동경의 빛...."
+  },
+  {
+    "job_id": "b97ec7e5-4cfc-493a-89a7-e20ae21118a4",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "38843290-9724-45a9-948e-b2c1a58397b2",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 눈, 동전을 바라보는 호기심 가득한 표정. 깊은 갈색 눈동자, 반짝이는 동경의 빛...."
+  },
+  {
+    "job_id": "a3b630a0-11ac-4ec0-89d4-2425aaf93be6",
+    "workflow": "V9_MULTI",
+    "prompt_id": "ac0903e6-c80d-44f8-9371-1269852ca3d4",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 운동장, 민재와 수연이 칠판 앞에 앉아 동전 실험을 준비하는 넓은 전경. 칠판에 ‘1..."
+  },
+  {
+    "job_id": "a3b630a0-11ac-4ec0-89d4-2425aaf93be6",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "2ef1366a-2c20-4b54-8863-13814d785d98",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 운동장, 민재와 수연이 칠판 앞에 앉아 동전 실험을 준비하는 넓은 전경. 칠판에 ‘1..."
+  },
+  {
+    "job_id": "4348520b-4404-4a6b-80eb-29636518ceed",
+    "workflow": "V9_MULTI",
+    "prompt_id": "2ce8fb15-92bc-4636-a9d4-3cf58d79b1e5",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손이 동전을 공중으로 던지는 순간. 손가락과 동전의 궤적이 선명하게 포착된 역동적인..."
+  },
+  {
+    "job_id": "4348520b-4404-4a6b-80eb-29636518ceed",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "34420afc-fc04-4440-b5e7-acbe317b9018",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손이 동전을 공중으로 던지는 순간. 손가락과 동전의 궤적이 선명하게 포착된 역동적인..."
+  },
+  {
+    "job_id": "648a8b70-c445-43c2-88fe-e3e0662ccb32",
+    "workflow": "V9_MULTI",
+    "prompt_id": "f3d2bbbe-2c9d-4db9-b181-0a7cb8b2689b",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 시선이 동전이 착지하는 순간을 향하며, 칠판에 펜으로 ‘앞면’ 또는 ‘뒷면’을 기록..."
+  },
+  {
+    "job_id": "648a8b70-c445-43c2-88fe-e3e0662ccb32",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "42cfafbe-d320-4db5-8c46-98190c2d120e",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 시선이 동전이 착지하는 순간을 향하며, 칠판에 펜으로 ‘앞면’ 또는 ‘뒷면’을 기록..."
+  },
+  {
+    "job_id": "2b28c858-a9e3-42d3-8962-53cebbc4efe0",
+    "workflow": "V9_MULTI",
+    "prompt_id": "38a88ff8-0b84-4b10-9783-da8e24b90f85",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "던져진 동전들이 흩어져 운동장 바닥에 뒹굴고, 그 주변에 쌓인 동전 더미의 흐릿한 모습. ..."
+  },
+  {
+    "job_id": "2b28c858-a9e3-42d3-8962-53cebbc4efe0",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "a08ccab6-86be-410f-bcd8-07c049814429",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "던져진 동전들이 흩어져 운동장 바닥에 뒹굴고, 그 주변에 쌓인 동전 더미의 흐릿한 모습. ..."
+  },
+  {
+    "job_id": "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c",
+    "workflow": "V9_MULTI",
+    "prompt_id": "1909d4be-b475-4588-940c-700054a2215d",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "미래적인 실험실 내부, 빠르게 작동하는 자동 동전 던지기 기계의 전체 모습. 기계 주변 공..."
+  },
+  {
+    "job_id": "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "88b30476-ad93-4183-b91c-67f3c610adfd",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "미래적인 실험실 내부, 빠르게 작동하는 자동 동전 던지기 기계의 전체 모습. 기계 주변 공..."
+  },
+  {
+    "job_id": "cf120ba2-8722-434c-af43-55bb332454dd",
+    "workflow": "V9_MULTI",
+    "prompt_id": "2040414e-7daa-4ee1-9c40-0a262a4faa34",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 멍한 표정, 동전 던지기 기계의 작동을 응시하는 그의 시선. 어깨부터 머리까지 보여..."
+  },
+  {
+    "job_id": "cf120ba2-8722-434c-af43-55bb332454dd",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "fba4b3e2-990d-4d7f-9054-45e0de56a783",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 멍한 표정, 동전 던지기 기계의 작동을 응시하는 그의 시선. 어깨부터 머리까지 보여..."
+  },
+  {
+    "job_id": "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda",
+    "workflow": "V9_MULTI",
+    "prompt_id": "5df9c573-201b-4b50-b148-9736366e14da",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 얼굴, 그래프를 분석하며 미세하게 집중하는 표정. 눈동자와 뺨에 초점을 맞춤. 글자..."
+  },
+  {
+    "job_id": "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "29d1c39f-b054-4ec4-af89-441f2114a560",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 얼굴, 그래프를 분석하며 미세하게 집중하는 표정. 눈동자와 뺨에 초점을 맞춤. 글자..."
+  },
+  {
+    "job_id": "29af943d-3439-4f49-a458-70e4db9f5918",
+    "workflow": "V9_MULTI",
+    "prompt_id": "6db13906-f9cf-4ba2-9195-53e2524e6eff",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "기계의 화면, 실시간으로 표시되는 앞면/뒷면 숫자와 \"50: 50\" 이라는 글자...."
+  },
+  {
+    "job_id": "29af943d-3439-4f49-a458-70e4db9f5918",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "3f028869-b37d-4ff9-9bc2-01e314136460",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "기계의 화면, 실시간으로 표시되는 앞면/뒷면 숫자와 \"50: 50\" 이라는 글자...."
+  },
+  {
+    "job_id": "2997ffce-9b5d-4ace-bbe1-0dd050107991",
+    "workflow": "V9_MULTI",
+    "prompt_id": "c8a51425-41ed-465e-b8b1-913914082f6b",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "복권 판매대 앞, 햇살이 비추는 활기찬 거리 풍경. 다양한 사람들이 복권을 구매하고 있다...."
+  },
+  {
+    "job_id": "2997ffce-9b5d-4ace-bbe1-0dd050107991",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "016e2a7b-a6e6-407c-a314-22d5daf55896",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "복권 판매대 앞, 햇살이 비추는 활기찬 거리 풍경. 다양한 사람들이 복권을 구매하고 있다...."
+  },
+  {
+    "job_id": "21920559-5d56-411a-aa2b-916b842dff9d",
+    "workflow": "V9_MULTI",
+    "prompt_id": "790b7340-8419-4270-abba-d63ec6f50480",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "하늘에서 떨어지는 빛나는 동전들, 따뜻한 햇살과 어우러져 환하게 웃고 있는 민재가 복권 판..."
+  },
+  {
+    "job_id": "21920559-5d56-411a-aa2b-916b842dff9d",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "15a85a5d-315e-4704-8f5c-a43380d35a17",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "하늘에서 떨어지는 빛나는 동전들, 따뜻한 햇살과 어우러져 환하게 웃고 있는 민재가 복권 판..."
+  },
+  {
+    "job_id": "efcbd2a1-3666-43ef-9630-a28e99a27b3f",
+    "workflow": "V9_MULTI",
+    "prompt_id": "da930e49-b3d9-4b00-a015-9798c83fd701",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 복권 한 장을 손에 쥐고 망설이는 모습. 주변 사람들과 대비되는 불안한 표정. 글자..."
+  },
+  {
+    "job_id": "efcbd2a1-3666-43ef-9630-a28e99a27b3f",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "9d0ec894-1696-410d-8917-5e72d36e37e3",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 복권 한 장을 손에 쥐고 망설이는 모습. 주변 사람들과 대비되는 불안한 표정. 글자..."
+  },
+  {
+    "job_id": "0e73c656-1a71-4fc2-8841-09d585c8b0d1",
+    "workflow": "V9_MULTI",
+    "prompt_id": "13ff24ac-81e3-4d4e-951b-39071b21f54f",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 민재의 어깨에 손을 올리고 그의 표정을 걱정스럽게 살피는 따뜻한 시선. 글자 없음,..."
+  },
+  {
+    "job_id": "0e73c656-1a71-4fc2-8841-09d585c8b0d1",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "05831097-f38f-4a51-81ab-7a721359d749",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 민재의 어깨에 손을 올리고 그의 표정을 걱정스럽게 살피는 따뜻한 시선. 글자 없음,..."
+  },
+  {
+    "job_id": "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e",
+    "workflow": "V9_MULTI",
+    "prompt_id": "65c7cb12-af45-4139-9ae1-eca9813dcc7e",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 복권의 QR코드를 가볍게 쓸어보며 망설이는 표정. 불안함과 기대감이 교차한다...."
+  },
+  {
+    "job_id": "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e",
+    "workflow": "V9_PROGRESSIVE",
+    "prompt_id": "cf42b8d9-84c0-4500-bdd8-db9d53579c58",
+    "status": "completed",
+    "generation_time": 16.0,
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 복권의 QR코드를 가볍게 쓸어보며 망설이는 표정. 불안함과 기대감이 교차한다...."
+  }
+];
+
+const A100_METADATA = {
+  "629a33c7-d8c9-4fce-8863-aaf32d3674a1": {
+    "job_id": "629a33c7-d8c9-4fce-8863-aaf32d3674a1",
+    "status": "completed",
+    "prompt_id": "c1d440d5-8b18-4396-a859-7a7a464eafe2",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 매점 앞 풍경. 햇살이 부서지는 오후, 학생들 줄 서 있는 모습. 흐린 날씨, 낡은 매점 간판. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/629a33c7-d8c9-4fce-8863-aaf32d3674a1_image.png",
+    "video_path": "/output/629a33c7-d8c9-4fce-8863-aaf32d3674a1_00001.mp4",
+    "thumbnail_path": "/thumbnail/629a33c7-d8c9-4fce-8863-aaf32d3674a1_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/629a33c7-d8c9-4fce-8863-aaf32d3674a1_00001.mp4"
+  },
+  "f09f8941-5ef6-45bc-b8d3-979573cf3f7f": {
+    "job_id": "f09f8941-5ef6-45bc-b8d3-979573cf3f7f",
+    "status": "completed",
+    "prompt_id": "26de8d0e-ccb1-4554-8cf4-465503986e5d",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 반짝이는 동전을 수연에게 보여주며 활짝 웃는 모습. 학교 교복, 밝은 표정, 햇빛에 반사되는 동전. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/f09f8941-5ef6-45bc-b8d3-979573cf3f7f_image.png",
+    "video_path": "/output/f09f8941-5ef6-45bc-b8d3-979573cf3f7f_00001.mp4",
+    "thumbnail_path": "/thumbnail/f09f8941-5ef6-45bc-b8d3-979573cf3f7f_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/f09f8941-5ef6-45bc-b8d3-979573cf3f7f_00001.mp4"
+  },
+  "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58": {
+    "job_id": "fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58",
+    "status": "completed",
+    "prompt_id": "faaf0168-8ee5-4163-a908-0ff35cac7fef",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 팔짱을 낀 채 민재의 동전을 흥미로운 표정으로 바라보는 시선. 긴 갈색 머리, 살짝 미소짓는 입술. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58_image.png",
+    "video_path": "/output/fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58_00001.mp4",
+    "thumbnail_path": "/thumbnail/fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/fe0ae8f8-4395-4c98-ad0c-e9a83ea6eb58_00001.mp4"
+  },
+  "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5": {
+    "job_id": "5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5",
+    "status": "completed",
+    "prompt_id": "33674621-1742-4e4e-a886-731e488dd56a",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "매점 안, 간식을 사기 위해 줄 선 학생들의 뒷모습. 좁은 공간, 다양한 간식 포장지. 흐릿한 배경. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5_image.png",
+    "video_path": "/output/5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5_00001.mp4",
+    "thumbnail_path": "/thumbnail/5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/5e4ecf4f-c94f-4d7e-8cdc-2918d97b72d5_00001.mp4"
+  },
+  "aea015a4-1b1d-46c5-be9b-73f3f16b586b": {
+    "job_id": "aea015a4-1b1d-46c5-be9b-73f3f16b586b",
+    "status": "completed",
+    "prompt_id": "19652e4b-4245-4e51-8856-fce0d411de1b",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 반짝이는 동전을 들고 수연에게 건네는 동작. 깨끗한 손, 섬세한 손가락, 빛 반사. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/aea015a4-1b1d-46c5-be9b-73f3f16b586b_image.png",
+    "video_path": "/output/aea015a4-1b1d-46c5-be9b-73f3f16b586b_00001.mp4",
+    "thumbnail_path": "/thumbnail/aea015a4-1b1d-46c5-be9b-73f3f16b586b_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/aea015a4-1b1d-46c5-be9b-73f3f16b586b_00001.mp4"
+  },
+  "b97ec7e5-4cfc-493a-89a7-e20ae21118a4": {
+    "job_id": "b97ec7e5-4cfc-493a-89a7-e20ae21118a4",
+    "status": "completed",
+    "prompt_id": "55c3d60d-4b8e-45a6-868e-006fdeaefc75",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 눈, 동전을 바라보는 호기심 가득한 표정. 깊은 갈색 눈동자, 반짝이는 동경의 빛. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/b97ec7e5-4cfc-493a-89a7-e20ae21118a4_image.png",
+    "video_path": "/output/b97ec7e5-4cfc-493a-89a7-e20ae21118a4_00001.mp4",
+    "thumbnail_path": "/thumbnail/b97ec7e5-4cfc-493a-89a7-e20ae21118a4_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/b97ec7e5-4cfc-493a-89a7-e20ae21118a4_00001.mp4"
+  },
+  "a3b630a0-11ac-4ec0-89d4-2425aaf93be6": {
+    "job_id": "a3b630a0-11ac-4ec0-89d4-2425aaf93be6",
+    "status": "completed",
+    "prompt_id": "a375e74c-9ef5-42b5-a3c4-84918a948eab",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "학교 운동장, 민재와 수연이 칠판 앞에 앉아 동전 실험을 준비하는 넓은 전경. 칠판에 ‘10번의 실험’이라고 희미하게 쓰여 있다. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/a3b630a0-11ac-4ec0-89d4-2425aaf93be6_image.png",
+    "video_path": "/output/a3b630a0-11ac-4ec0-89d4-2425aaf93be6_00001.mp4",
+    "thumbnail_path": "/thumbnail/a3b630a0-11ac-4ec0-89d4-2425aaf93be6_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/a3b630a0-11ac-4ec0-89d4-2425aaf93be6_00001.mp4"
+  },
+  "4348520b-4404-4a6b-80eb-29636518ceed": {
+    "job_id": "4348520b-4404-4a6b-80eb-29636518ceed",
+    "status": "completed",
+    "prompt_id": "d40adcf4-b066-4660-a47e-8a3f350babd6",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손이 동전을 공중으로 던지는 순간. 손가락과 동전의 궤적이 선명하게 포착된 역동적인 동작. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/4348520b-4404-4a6b-80eb-29636518ceed_image.png",
+    "video_path": "/output/4348520b-4404-4a6b-80eb-29636518ceed_00001.mp4",
+    "thumbnail_path": "/thumbnail/4348520b-4404-4a6b-80eb-29636518ceed_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/4348520b-4404-4a6b-80eb-29636518ceed_00001.mp4"
+  },
+  "648a8b70-c445-43c2-88fe-e3e0662ccb32": {
+    "job_id": "648a8b70-c445-43c2-88fe-e3e0662ccb32",
+    "status": "completed",
+    "prompt_id": "603d7abf-2350-45d2-baac-a48a1dc2a203",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 시선이 동전이 착지하는 순간을 향하며, 칠판에 펜으로 ‘앞면’ 또는 ‘뒷면’을 기록하는 손. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/648a8b70-c445-43c2-88fe-e3e0662ccb32_image.png",
+    "video_path": "/output/648a8b70-c445-43c2-88fe-e3e0662ccb32_00001.mp4",
+    "thumbnail_path": "/thumbnail/648a8b70-c445-43c2-88fe-e3e0662ccb32_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/648a8b70-c445-43c2-88fe-e3e0662ccb32_00001.mp4"
+  },
+  "2b28c858-a9e3-42d3-8962-53cebbc4efe0": {
+    "job_id": "2b28c858-a9e3-42d3-8962-53cebbc4efe0",
+    "status": "completed",
+    "prompt_id": "090e773b-ee41-4208-8cc4-7c62a17b46b3",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "던져진 동전들이 흩어져 운동장 바닥에 뒹굴고, 그 주변에 쌓인 동전 더미의 흐릿한 모습.  글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/2b28c858-a9e3-42d3-8962-53cebbc4efe0_image.png",
+    "video_path": "/output/2b28c858-a9e3-42d3-8962-53cebbc4efe0_00001.mp4",
+    "thumbnail_path": "/thumbnail/2b28c858-a9e3-42d3-8962-53cebbc4efe0_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/2b28c858-a9e3-42d3-8962-53cebbc4efe0_00001.mp4"
+  },
+  "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c": {
+    "job_id": "ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c",
+    "status": "completed",
+    "prompt_id": "937f505f-4656-4566-a4cf-6e5ba4f3c1f3",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "미래적인 실험실 내부, 빠르게 작동하는 자동 동전 던지기 기계의 전체 모습. 기계 주변 공간이 넓게 보임. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c_image.png",
+    "video_path": "/output/ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c_00001.mp4",
+    "thumbnail_path": "/thumbnail/ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/ff9d1d25-dc4c-4373-9e09-fb295fc0ba7c_00001.mp4"
+  },
+  "cf120ba2-8722-434c-af43-55bb332454dd": {
+    "job_id": "cf120ba2-8722-434c-af43-55bb332454dd",
+    "status": "completed",
+    "prompt_id": "24516c31-8a63-46a0-a4fd-7fbd65b18e6d",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 멍한 표정, 동전 던지기 기계의 작동을 응시하는 그의 시선. 어깨부터 머리까지 보여줌. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/cf120ba2-8722-434c-af43-55bb332454dd_image.png",
+    "video_path": "/output/cf120ba2-8722-434c-af43-55bb332454dd_00001.mp4",
+    "thumbnail_path": "/thumbnail/cf120ba2-8722-434c-af43-55bb332454dd_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/cf120ba2-8722-434c-af43-55bb332454dd_00001.mp4"
+  },
+  "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda": {
+    "job_id": "9fc5e8d8-9fe3-41f6-a02f-ed85d697edda",
+    "status": "completed",
+    "prompt_id": "a47d72e6-b620-437f-be82-5575642e0ea3",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연의 얼굴, 그래프를 분석하며 미세하게 집중하는 표정. 눈동자와 뺨에 초점을 맞춤. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/9fc5e8d8-9fe3-41f6-a02f-ed85d697edda_image.png",
+    "video_path": "/output/9fc5e8d8-9fe3-41f6-a02f-ed85d697edda_00001.mp4",
+    "thumbnail_path": "/thumbnail/9fc5e8d8-9fe3-41f6-a02f-ed85d697edda_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/9fc5e8d8-9fe3-41f6-a02f-ed85d697edda_00001.mp4"
+  },
+  "29af943d-3439-4f49-a458-70e4db9f5918": {
+    "job_id": "29af943d-3439-4f49-a458-70e4db9f5918",
+    "status": "completed",
+    "prompt_id": "b3f2213d-dacc-4151-9ad4-617417f4ddd9",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "기계의 화면, 실시간으로 표시되는 앞면/뒷면 숫자와 \"50: 50\" 이라는 글자.",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/29af943d-3439-4f49-a458-70e4db9f5918_image.png",
+    "video_path": "/output/29af943d-3439-4f49-a458-70e4db9f5918_00001.mp4",
+    "thumbnail_path": "/thumbnail/29af943d-3439-4f49-a458-70e4db9f5918_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/29af943d-3439-4f49-a458-70e4db9f5918_00001.mp4"
+  },
+  "2997ffce-9b5d-4ace-bbe1-0dd050107991": {
+    "job_id": "2997ffce-9b5d-4ace-bbe1-0dd050107991",
+    "status": "completed",
+    "prompt_id": "1ebbd328-490e-49bb-a3ec-0e5a88926e8d",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "복권 판매대 앞, 햇살이 비추는 활기찬 거리 풍경. 다양한 사람들이 복권을 구매하고 있다. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/2997ffce-9b5d-4ace-bbe1-0dd050107991_image.png",
+    "video_path": "/output/2997ffce-9b5d-4ace-bbe1-0dd050107991_00001.mp4",
+    "thumbnail_path": "/thumbnail/2997ffce-9b5d-4ace-bbe1-0dd050107991_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/2997ffce-9b5d-4ace-bbe1-0dd050107991_00001.mp4"
+  },
+  "21920559-5d56-411a-aa2b-916b842dff9d": {
+    "job_id": "21920559-5d56-411a-aa2b-916b842dff9d",
+    "status": "completed",
+    "prompt_id": "2a9372b2-11f7-46f7-96fe-b88be9b94043",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "하늘에서 떨어지는 빛나는 동전들, 따뜻한 햇살과 어우러져 환하게 웃고 있는 민재가 복권 판매대에 있다.",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/21920559-5d56-411a-aa2b-916b842dff9d_image.png",
+    "video_path": "/output/21920559-5d56-411a-aa2b-916b842dff9d_00001.mp4",
+    "thumbnail_path": "/thumbnail/21920559-5d56-411a-aa2b-916b842dff9d_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/21920559-5d56-411a-aa2b-916b842dff9d_00001.mp4"
+  },
+  "efcbd2a1-3666-43ef-9630-a28e99a27b3f": {
+    "job_id": "efcbd2a1-3666-43ef-9630-a28e99a27b3f",
+    "status": "completed",
+    "prompt_id": "46c0097e-b658-48f8-b9a1-d1268f3a5d49",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재, 복권 한 장을 손에 쥐고 망설이는 모습. 주변 사람들과 대비되는 불안한 표정. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/efcbd2a1-3666-43ef-9630-a28e99a27b3f_image.png",
+    "video_path": "/output/efcbd2a1-3666-43ef-9630-a28e99a27b3f_00001.mp4",
+    "thumbnail_path": "/thumbnail/efcbd2a1-3666-43ef-9630-a28e99a27b3f_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/efcbd2a1-3666-43ef-9630-a28e99a27b3f_00001.mp4"
+  },
+  "0e73c656-1a71-4fc2-8841-09d585c8b0d1": {
+    "job_id": "0e73c656-1a71-4fc2-8841-09d585c8b0d1",
+    "status": "completed",
+    "prompt_id": "eef506a3-96f9-4384-990d-a27f53e00f13",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "수연, 민재의 어깨에 손을 올리고 그의 표정을 걱정스럽게 살피는 따뜻한 시선. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/0e73c656-1a71-4fc2-8841-09d585c8b0d1_image.png",
+    "video_path": "/output/0e73c656-1a71-4fc2-8841-09d585c8b0d1_00001.mp4",
+    "thumbnail_path": "/thumbnail/0e73c656-1a71-4fc2-8841-09d585c8b0d1_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/0e73c656-1a71-4fc2-8841-09d585c8b0d1_00001.mp4"
+  },
+  "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e": {
+    "job_id": "aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e",
+    "status": "completed",
+    "prompt_id": "c4fb80d5-30e8-40a2-b573-d239de524c26",
+    "lora": "FUZZ_STYLE_rank64_3000steps.safetensors",
+    "prompt": "민재의 손, 복권의 QR코드를 가볍게 쓸어보며 망설이는 표정. 불안함과 기대감이 교차한다. 글자 없음, 텍스트 없음, 문자 없음",
+    "negative_prompt": "realistic, photorealistic, 3d render, blurry, low quality",
+    "duration": 4,
+    "fps": 8,
+    "seed": "random",
+    "image_path": "/home/hyun/ComfyUI/input/aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e_image.png",
+    "video_path": "/output/aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e_00001.mp4",
+    "thumbnail_path": "/thumbnail/aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e_thumb.jpg",
+    "gcs_url": "gs://gltr-webtoon-images/videos/2025-10-18/aa1fc00a-f1a7-4d5c-897d-64aea0ed0e3e_00001.mp4"
+  }
+};
