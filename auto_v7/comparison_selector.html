@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTX v7 - Parameter Selector Comparison (Extreme)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 10px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #b8d4ff;
+        }
+
+        .selector-panel {
+            background: #1a1a1a;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border: 2px solid #2c3e50;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .selector-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .selector-box {
+            background: #252525;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #34495e;
+        }
+
+        .selector-box.left {
+            border-color: #E91E63;
+        }
+
+        .selector-box.right {
+            border-color: #00BCD4;
+        }
+
+        .selector-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .selector-box.left h3 {
+            color: #E91E63;
+        }
+
+        .selector-box.right h3 {
+            color: #00BCD4;
+        }
+
+        .selector-box select {
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: #ecf0f1;
+            border: 2px solid #34495e;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .selector-box select:hover {
+            border-color: #3498db;
+        }
+
+        .param-detail {
+            background: #34495e;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+
+        .param-detail strong {
+            color: #64B5F6;
+        }
+
+        .workflow-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            background: #252525;
+            border-radius: 8px;
+        }
+
+        .workflow-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #2c3e50;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workflow-option:hover {
+            background: #34495e;
+        }
+
+        .workflow-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .workflow-option label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .comparison-container {
+            display: none;
+        }
+
+        .comparison-container.active {
+            display: block;
+        }
+
+        .comparison-row {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .image-header {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .image-header h3 {
+            color: #3498db;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .content-grid.four-col {
+            grid-template-columns: 200px 1fr 1fr 1fr 1fr;
+        }
+
+        .image-section img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+
+        .video-section {
+            background: #252525;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #333;
+        }
+
+        .video-section.left {
+            border-color: #E91E63;
+        }
+
+        .video-section.right {
+            border-color: #00BCD4;
+        }
+
+        .video-section h4 {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .video-section.left h4 {
+            color: #E91E63;
+        }
+
+        .video-section.right h4 {
+            color: #00BCD4;
+        }
+
+        .video-section video {
+            width: 100%;
+            border-radius: 5px;
+            background: #000;
+        }
+
+        .video-info {
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+
+        .controls button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: background 0.3s;
+        }
+
+        .controls button:hover {
+            background: #2980b9;
+        }
+
+        .no-selection {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 1400px) {
+            .content-grid.four-col {
+                grid-template-columns: 1fr;
+            }
+
+            .selector-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .selector-panel {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 LTX v7 - Parameter Selector Comparison</h1>
+        <p>Compare Any Two Extreme Parameter Combinations Side by Side</p>
+    </div>
+
+    <div class="selector-panel">
+        <div class="selector-row">
+            <div class="selector-box left">
+                <h3>🔴 Left Parameter</h3>
+                <select id="leftParamSelect" onchange="updateComparison()">
+                    <option value="">-- Select Parameter --</option>
+                </select>
+                <div class="param-detail" id="leftParamDetail">
+                    Select a parameter combination
+                </div>
+            </div>
+
+            <div class="selector-box right">
+                <h3>🔵 Right Parameter</h3>
+                <select id="rightParamSelect" onchange="updateComparison()">
+                    <option value="">-- Select Parameter --</option>
+                </select>
+                <div class="param-detail" id="rightParamDetail">
+                    Select a parameter combination
+                </div>
+            </div>
+        </div>
+
+        <div class="workflow-selector">
+            <div class="workflow-option">
+                <input type="checkbox" id="showBase" checked onchange="updateComparison()">
+                <label for="showBase">Show BASE (euler_ancestral)</label>
+            </div>
+            <div class="workflow-option">
+                <input type="checkbox" id="showCartoon" checked onchange="updateComparison()">
+                <label for="showCartoon">Show CARTOON (euler_ancestral)</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="comparisonContainer">
+        <div class="no-selection">
+            👆 Select two parameters above to compare
+        </div>
+    </div>
+
+    <script>
+        const BASE_PATH = '/home/minho/comfy/ComfyUI/output/ltx/auto_v7';
+        const IMAGE_PATH = '/home/minho/comfy/ComfyUI/input/ltx_auto_test';
+
+        const IMAGES = [
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_153e5ed9_20251016_091025_2243963.png', shortId: '153e5ed9' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_2d92ac60_20251016_091054_2243963.png', shortId: '2d92ac60' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_391b241d_20251016_091100_2243963.png', shortId: '391b241d' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_5c8c966f_20251016_091022_2243963.png', shortId: '5c8c966f' }
+        ];
+
+        const LORA_STRENGTHS = [1.5, 2.0];
+        const VAE_TIMESTEPS = [0.3, 0.7];
+        const VAE_SCALES = [0.3, 0.7];
+        const STRENGTHS = [0.75, 0.8, 0.85];
+
+        // Match Python f-string float formatting
+        function formatFloat(num) {
+            const str = num.toString();
+            // If integer (like 2.0), add .0 to match Python behavior
+            if (Number.isInteger(num) && !str.includes('.')) {
+                return str + '.0';
+            }
+            return str;
+        }
+
+        // Generate all parameter combinations
+        const PARAMS = [];
+        for (let lora of LORA_STRENGTHS) {
+            for (let timestep of VAE_TIMESTEPS) {
+                for (let scale of VAE_SCALES) {
+                    for (let str of STRENGTHS) {
+                        const loraStr = formatFloat(lora);
+                        const timestepStr = formatFloat(timestep);
+                        const scaleStr = formatFloat(scale);
+                        const strStr = formatFloat(str);
+
+                        PARAMS.push({
+                            id: `lora${loraStr}_t${timestepStr}_s${scaleStr}_str${strStr}`,
+                            lora: lora,
+                            timestep: timestep,
+                            scale: scale,
+                            strength: str
+                        });
+                    }
+                }
+            }
+        }
+
+        // Populate selectors
+        function initSelectors() {
+            const leftSelect = document.getElementById('leftParamSelect');
+            const rightSelect = document.getElementById('rightParamSelect');
+
+            PARAMS.forEach((param, idx) => {
+                const label = `#${idx + 1}: L${param.lora} T${param.timestep} S${param.scale} Str${param.strength}`;
+
+                const optionLeft = document.createElement('option');
+                optionLeft.value = idx;
+                optionLeft.textContent = label;
+                leftSelect.appendChild(optionLeft);
+
+                const optionRight = document.createElement('option');
+                optionRight.value = idx;
+                optionRight.textContent = label;
+                rightSelect.appendChild(optionRight);
+            });
+
+            // Set defaults to #23 and #24
+            if (PARAMS.length >= 24) {
+                leftSelect.value = 22; // #23 (0-indexed)
+                rightSelect.value = 23; // #24
+                updateComparison();
+            }
+        }
+
+        function updateComparison() {
+            const leftIdx = document.getElementById('leftParamSelect').value;
+            const rightIdx = document.getElementById('rightParamSelect').value;
+            const showBase = document.getElementById('showBase').checked;
+            const showCartoon = document.getElementById('showCartoon').checked;
+
+            // Update parameter details
+            if (leftIdx !== '') {
+                const param = PARAMS[leftIdx];
+                document.getElementById('leftParamDetail').innerHTML = `
+                    <strong>LoRA:</strong> ${param.lora}<br>
+                    <strong>VAE Timestep:</strong> ${param.timestep}<br>
+                    <strong>VAE Scale:</strong> ${param.scale}<br>
+                    <strong>Strength:</strong> ${param.strength}
+                `;
+            } else {
+                document.getElementById('leftParamDetail').textContent = 'Select a parameter combination';
+            }
+
+            if (rightIdx !== '') {
+                const param = PARAMS[rightIdx];
+                document.getElementById('rightParamDetail').innerHTML = `
+                    <strong>LoRA:</strong> ${param.lora}<br>
+                    <strong>VAE Timestep:</strong> ${param.timestep}<br>
+                    <strong>VAE Scale:</strong> ${param.scale}<br>
+                    <strong>Strength:</strong> ${param.strength}
+                `;
+            } else {
+                document.getElementById('rightParamDetail').textContent = 'Select a parameter combination';
+            }
+
+            // Show comparison if both selected
+            if (leftIdx !== '' && rightIdx !== '') {
+                renderComparison(parseInt(leftIdx), parseInt(rightIdx), showBase, showCartoon);
+            } else {
+                document.getElementById('comparisonContainer').innerHTML = `
+                    <div class="no-selection">
+                        👆 Select two parameters above to compare
+                    </div>
+                `;
+            }
+        }
+
+        function renderComparison(leftIdx, rightIdx, showBase, showCartoon) {
+            const container = document.getElementById('comparisonContainer');
+            container.innerHTML = '';
+
+            const leftParam = PARAMS[leftIdx];
+            const rightParam = PARAMS[rightIdx];
+
+            IMAGES.forEach((image, imageIdx) => {
+                const imageNum = String(imageIdx + 1).padStart(5, '0');
+                const rowId = `img${imageIdx}`;
+
+                const row = document.createElement('div');
+                row.className = 'comparison-row';
+
+                const header = document.createElement('div');
+                header.className = 'image-header';
+                header.innerHTML = `<h3>Image ${imageIdx + 1} (${image.shortId})</h3>`;
+                row.appendChild(header);
+
+                const grid = document.createElement('div');
+                grid.className = showBase && showCartoon ? 'content-grid four-col' : 'content-grid';
+
+                // Image
+                grid.innerHTML = `
+                    <div class="image-section">
+                        <img src="${IMAGE_PATH}/${image.file}" alt="${image.name}"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23333%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%23666%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22%3EImage Not Found%3C/text%3E%3C/svg%3E'">
+                        <p style="text-align: center; margin-top: 5px; font-size: 0.85em; color: #888;">ID: ${image.shortId}</p>
+                    </div>
+                `;
+
+                // Left Parameter Videos
+                if (showBase) {
+                    grid.innerHTML += `
+                        <div class="video-section left">
+                            <h4>🔴 Left - BASE</h4>
+                            <video controls loop preload="metadata" data-row="${rowId}">
+                                <source src="${BASE_PATH}/BASE_15STG_${leftParam.id}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-info">L${leftParam.lora} T${leftParam.timestep} S${leftParam.scale} Str${leftParam.strength}</div>
+                        </div>
+                    `;
+                }
+
+                if (showCartoon) {
+                    grid.innerHTML += `
+                        <div class="video-section left">
+                            <h4>🔴 Left - CARTOON</h4>
+                            <video controls loop preload="metadata" data-row="${rowId}">
+                                <source src="${BASE_PATH}/CARTOON_15STG_${leftParam.id}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-info">L${leftParam.lora} T${leftParam.timestep} S${leftParam.scale} Str${leftParam.strength}</div>
+                        </div>
+                    `;
+                }
+
+                // Right Parameter Videos
+                if (showBase) {
+                    grid.innerHTML += `
+                        <div class="video-section right">
+                            <h4>🔵 Right - BASE</h4>
+                            <video controls loop preload="metadata" data-row="${rowId}">
+                                <source src="${BASE_PATH}/BASE_15STG_${rightParam.id}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-info">L${rightParam.lora} T${rightParam.timestep} S${rightParam.scale} Str${rightParam.strength}</div>
+                        </div>
+                    `;
+                }
+
+                if (showCartoon) {
+                    grid.innerHTML += `
+                        <div class="video-section right">
+                            <h4>🔵 Right - CARTOON</h4>
+                            <video controls loop preload="metadata" data-row="${rowId}">
+                                <source src="${BASE_PATH}/CARTOON_15STG_${rightParam.id}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-info">L${rightParam.lora} T${rightParam.timestep} S${rightParam.scale} Str${rightParam.strength}</div>
+                        </div>
+                    `;
+                }
+
+                row.appendChild(grid);
+
+                // Controls
+                const controls = document.createElement('div');
+                controls.className = 'controls';
+                controls.innerHTML = `
+                    <button onclick="playRow('${rowId}')">▶ Play All</button>
+                    <button onclick="pauseRow('${rowId}')">⏸ Pause All</button>
+                    <button onclick="restartRow('${rowId}')">↻ Restart All</button>
+                `;
+                row.appendChild(controls);
+
+                container.appendChild(row);
+            });
+        }
+
+        function playRow(rowId) {
+            const videos = document.querySelectorAll(`video[data-row="${rowId}"]`);
+            videos.forEach(video => {
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Play failed:', e));
+            });
+        }
+
+        function pauseRow(rowId) {
+            const videos = document.querySelectorAll(`video[data-row="${rowId}"]`);
+            videos.forEach(video => video.pause());
+        }
+
+        function restartRow(rowId) {
+            const videos = document.querySelectorAll(`video[data-row="${rowId}"]`);
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Play failed:', e));
+            });
+        }
+
+        // Initialize
+        initSelectors();
+    </script>
+</body>
+</html>

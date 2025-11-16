@@ -1,0 +1,14 @@
+{
+  "name": "auto_v7",
+  "description": "Extreme Parameters Testing (24 combinations)",
+  "date": "2025-10-23",
+  "priority": 4,
+  "files": {
+    "html": 2,
+    "mp4": 192,
+    "json": 1,
+    "js": 0
+  },
+  "size_mb": 123.1,
+  "organized_at": "2025-11-16T12:25:57.903582"
+}

@@ -1,0 +1,524 @@
+{
+  "test_info": {
+    "date": "2025-10-27T16:01:38.341676",
+    "total_jobs": 18,
+    "workflows": {
+      "a100_current": {
+        "path": "/home/minho/comfy/ComfyUI/workflows/ltx/ltx_cartoon_style_LoRA_API.json",
+        "name": "A100_CURRENT",
+        "description": "9 steps, SINGLE [35], strength 0.8 (A100 production)"
+      },
+      "v9_multi": {
+        "path": "/home/minho/comfy/ComfyUI/workflows/ltx/test_workflow/ltxv-13b-dist-i2v-base_15STG_multi_layer_API.json",
+        "name": "V9_MULTI",
+        "description": "15 steps, MULTI [20,35,50], strength 0.78, VAE 0.6/0.6"
+      },
+      "v9_progressive": {
+        "path": "/home/minho/comfy/ComfyUI/workflows/ltx/test_workflow/ltxv-13b-dist-i2v-base_15STG_progressive_API.json",
+        "name": "V9_PROGRESSIVE",
+        "description": "15 steps, PROGRESSIVE [25→35→42], strength 0.78, VAE 0.6/0.6"
+      }
+    },
+    "parameters": {
+      "a100": {
+        "lora_strength": 1.0,
+        "strength": 0.8,
+        "num_frames": 97
+      },
+      "v9": {
+        "lora_strength": 1.0,
+        "vae_timestep": 0.6,
+        "vae_scale": 0.6,
+        "strength": 0.78
+      }
+    }
+  },
+  "results": [
+    {
+      "job_id": "7aea7184-89e5-48d7-8f0f-916ab7b91eea",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "9b8665ed-a150-4598-9ef3-de400811cfcf",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A cozy kitchen table, mostly showi..."
+    },
+    {
+      "job_id": "7aea7184-89e5-48d7-8f0f-916ab7b91eea",
+      "workflow": "V9_MULTI",
+      "prompt_id": "e4eec1d4-ed90-41d6-9177-bdf0a11a283b",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A cozy kitchen table, mostly showi..."
+    },
+    {
+      "job_id": "7aea7184-89e5-48d7-8f0f-916ab7b91eea",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "ca57b511-68e5-43b2-a322-3763c774a5cf",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A cozy kitchen table, mostly showi..."
+    },
+    {
+      "job_id": "579bed92-308c-4503-afc3-4609961ff73c",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "106a80ae-4452-4350-a191-4df666d351c5",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, wearing a casual sweater, ner..."
+    },
+    {
+      "job_id": "579bed92-308c-4503-afc3-4609961ff73c",
+      "workflow": "V9_MULTI",
+      "prompt_id": "09d7258b-e321-4c0b-a831-241e3832f286",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, wearing a casual sweater, ner..."
+    },
+    {
+      "job_id": "579bed92-308c-4503-afc3-4609961ff73c",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "af1be3f1-58d2-4d84-aeb1-fdee4aaaa3b3",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, wearing a casual sweater, ner..."
+    },
+    {
+      "job_id": "7b291be2-c4cf-4792-a465-35afcc4899dd",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "fd05a370-a782-4085-831c-f07cbaf67f57",
+      "status": "completed",
+      "generation_time": 58.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s expectant face, her brown w..."
+    },
+    {
+      "job_id": "7b291be2-c4cf-4792-a465-35afcc4899dd",
+      "workflow": "V9_MULTI",
+      "prompt_id": "593bbb96-70b1-4547-a368-a3336cfaf97e",
+      "status": "completed",
+      "generation_time": 26.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s expectant face, her brown w..."
+    },
+    {
+      "job_id": "7b291be2-c4cf-4792-a465-35afcc4899dd",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "2623a1be-4ed2-42dc-b3d4-73c5af028217",
+      "status": "completed",
+      "generation_time": 26.2,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s expectant face, her brown w..."
+    },
+    {
+      "job_id": "49cdf57c-8b81-488e-a59e-0025f0329a4d",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "4e8b7b24-836f-4c2d-8ff6-0a6ec36899a3",
+      "status": "completed",
+      "generation_time": 58.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A partially full glass of water on..."
+    },
+    {
+      "job_id": "49cdf57c-8b81-488e-a59e-0025f0329a4d",
+      "workflow": "V9_MULTI",
+      "prompt_id": "f4da6e4a-3d99-41eb-b286-695f8ef5d7c3",
+      "status": "completed",
+      "generation_time": 28.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A partially full glass of water on..."
+    },
+    {
+      "job_id": "49cdf57c-8b81-488e-a59e-0025f0329a4d",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "39e764bb-8de1-4d59-bd9a-10d2589ed8e7",
+      "status": "completed",
+      "generation_time": 28.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A partially full glass of water on..."
+    },
+    {
+      "job_id": "a77c2ca0-9c8b-428d-b98b-a0bd087b9737",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "ca97c250-3015-41b3-9579-b0e829931d85",
+      "status": "completed",
+      "generation_time": 58.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's blank, unmoving expression ..."
+    },
+    {
+      "job_id": "a77c2ca0-9c8b-428d-b98b-a0bd087b9737",
+      "workflow": "V9_MULTI",
+      "prompt_id": "4d4a4014-a1f2-4588-b691-b0c5f68e6f6a",
+      "status": "completed",
+      "generation_time": 28.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's blank, unmoving expression ..."
+    },
+    {
+      "job_id": "a77c2ca0-9c8b-428d-b98b-a0bd087b9737",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "5c48a7be-12dd-47e3-9e29-dcc0fc231ad4",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's blank, unmoving expression ..."
+    },
+    {
+      "job_id": "3dda4d1a-3271-4dc1-8b5d-afd8e59fc83a",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "6a30dc9f-09bf-4eb1-abe0-d0e37b261ce6",
+      "status": "completed",
+      "generation_time": 58.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Swirling spaghetti noodles, gliste..."
+    },
+    {
+      "job_id": "3dda4d1a-3271-4dc1-8b5d-afd8e59fc83a",
+      "workflow": "V9_MULTI",
+      "prompt_id": "0208dea1-97ca-457a-841e-6f5cb48a4e45",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Swirling spaghetti noodles, gliste..."
+    },
+    {
+      "job_id": "3dda4d1a-3271-4dc1-8b5d-afd8e59fc83a",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "1c7f3933-259a-4ea6-b157-7199bf941b56",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Swirling spaghetti noodles, gliste..."
+    },
+    {
+      "job_id": "178f24a5-6386-4901-af59-2f5acad263cb",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "a3897dd4-4c0c-4617-b015-79159fbc0b06",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's mouth slightly open in descr..."
+    },
+    {
+      "job_id": "178f24a5-6386-4901-af59-2f5acad263cb",
+      "workflow": "V9_MULTI",
+      "prompt_id": "940c6738-aa4e-4b20-a75a-72255e31c976",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's mouth slightly open in descr..."
+    },
+    {
+      "job_id": "178f24a5-6386-4901-af59-2f5acad263cb",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "726773cd-5dac-4ec7-8700-5d681d0b07ff",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's mouth slightly open in descr..."
+    },
+    {
+      "job_id": "35c7841b-f9de-4a2d-828d-f6c1d77d5542",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "b9c4f626-e23c-40f4-b45f-ffa66c6839f8",
+      "status": "completed",
+      "generation_time": 56.3,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Brain scan showing a brightly lit,..."
+    },
+    {
+      "job_id": "35c7841b-f9de-4a2d-828d-f6c1d77d5542",
+      "workflow": "V9_MULTI",
+      "prompt_id": "3a293493-2ba6-4a22-914d-b6b04b46d834",
+      "status": "completed",
+      "generation_time": 28.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Brain scan showing a brightly lit,..."
+    },
+    {
+      "job_id": "35c7841b-f9de-4a2d-828d-f6c1d77d5542",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "8c36d9c0-6501-4f6f-8f96-c0fd09b855c7",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Brain scan showing a brightly lit,..."
+    },
+    {
+      "job_id": "f96ec6ad-e0ad-4010-88ca-f490fb7facb7",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "7db298d9-e40a-422c-82c1-b08208bb3e83",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, seated at a dimly lit restaur..."
+    },
+    {
+      "job_id": "f96ec6ad-e0ad-4010-88ca-f490fb7facb7",
+      "workflow": "V9_MULTI",
+      "prompt_id": "36ea64c3-8f63-4784-913b-4240d7fa971c",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, seated at a dimly lit restaur..."
+    },
+    {
+      "job_id": "f96ec6ad-e0ad-4010-88ca-f490fb7facb7",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "180dc3b9-f064-447b-9370-36d559b4defa",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben, seated at a dimly lit restaur..."
+    },
+    {
+      "job_id": "de78778b-380c-41e9-9727-a6849517aef5",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "c118b227-17fa-413e-bc58-5365c5248ad2",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A gleaming, oversized, two-foot ta..."
+    },
+    {
+      "job_id": "de78778b-380c-41e9-9727-a6849517aef5",
+      "workflow": "V9_MULTI",
+      "prompt_id": "0e04001f-16e7-455d-806b-dc272c4d8767",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A gleaming, oversized, two-foot ta..."
+    },
+    {
+      "job_id": "de78778b-380c-41e9-9727-a6849517aef5",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "787d7b0d-3d33-44ef-ae45-0223f9aa0a15",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A gleaming, oversized, two-foot ta..."
+    },
+    {
+      "job_id": "1850cccc-fc0b-4468-829e-848db6725024",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "d52774d7-02c5-4c4a-a8fa-f461a4c9573f",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's face, eyes wide and subtly a..."
+    },
+    {
+      "job_id": "1850cccc-fc0b-4468-829e-848db6725024",
+      "workflow": "V9_MULTI",
+      "prompt_id": "23d763da-ce0c-451e-8131-724e2d4a0135",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's face, eyes wide and subtly a..."
+    },
+    {
+      "job_id": "1850cccc-fc0b-4468-829e-848db6725024",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "31b4bf25-c506-4c4c-89fd-44d80e7c80a3",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's face, eyes wide and subtly a..."
+    },
+    {
+      "job_id": "4f30e349-231a-463a-a414-c0a49b16be9d",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "ad761bde-8ad7-430e-8ee8-71e4bb8afbeb",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, 하얀색 빛이 두뇌에서 두뇌 바깥쪽으로 여러 가닥 뻗어 나오고 ..."
+    },
+    {
+      "job_id": "4f30e349-231a-463a-a414-c0a49b16be9d",
+      "workflow": "V9_MULTI",
+      "prompt_id": "c454777b-a9a8-4025-9e3b-23d5ed3239da",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, 하얀색 빛이 두뇌에서 두뇌 바깥쪽으로 여러 가닥 뻗어 나오고 ..."
+    },
+    {
+      "job_id": "4f30e349-231a-463a-a414-c0a49b16be9d",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "200f1f72-30ba-4d35-8a53-667aa5df8e4e",
+      "status": "completed",
+      "generation_time": 26.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, 하얀색 빛이 두뇌에서 두뇌 바깥쪽으로 여러 가닥 뻗어 나오고 ..."
+    },
+    {
+      "job_id": "ee4b35c4-1b4a-42ee-9881-faad323f3696",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "32966012-e89e-41da-8cf1-6df4dd531114",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s face, looking at Ben, her e..."
+    },
+    {
+      "job_id": "ee4b35c4-1b4a-42ee-9881-faad323f3696",
+      "workflow": "V9_MULTI",
+      "prompt_id": "59874784-b21a-4163-9115-74b1fbc3e588",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s face, looking at Ben, her e..."
+    },
+    {
+      "job_id": "ee4b35c4-1b4a-42ee-9881-faad323f3696",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "02a3eb61-b164-4032-a52b-25982a758dcb",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna’s face, looking at Ben, her e..."
+    },
+    {
+      "job_id": "420c68e0-6016-4e0e-9755-90817ee88939",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "1c75058d-5151-41b1-bbac-6d498523f41d",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Sunlight filters through the dense..."
+    },
+    {
+      "job_id": "420c68e0-6016-4e0e-9755-90817ee88939",
+      "workflow": "V9_MULTI",
+      "prompt_id": "84207d85-8fb9-47f9-991d-864bd3779eee",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Sunlight filters through the dense..."
+    },
+    {
+      "job_id": "420c68e0-6016-4e0e-9755-90817ee88939",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "400522f3-9d13-4544-852e-00578394c6ea",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Sunlight filters through the dense..."
+    },
+    {
+      "job_id": "0b83eef9-62ea-4e8d-8de0-df93295bc409",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "78c25a3e-4718-49d5-8e27-0d6b78a5d895",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's outstretched hand gestures e..."
+    },
+    {
+      "job_id": "0b83eef9-62ea-4e8d-8de0-df93295bc409",
+      "workflow": "V9_MULTI",
+      "prompt_id": "245c44d3-2459-4a71-851e-8a397b943822",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's outstretched hand gestures e..."
+    },
+    {
+      "job_id": "0b83eef9-62ea-4e8d-8de0-df93295bc409",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "49279963-b9bb-419a-9ad9-6b68ea49fc0a",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben's outstretched hand gestures e..."
+    },
+    {
+      "job_id": "60effd42-76b9-40f1-a682-5775f3c2f7dd",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "d96df3fe-403f-43bc-8233-e1595a3f1361",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's face, in deep thought, with..."
+    },
+    {
+      "job_id": "60effd42-76b9-40f1-a682-5775f3c2f7dd",
+      "workflow": "V9_MULTI",
+      "prompt_id": "e85ac319-4f12-4feb-ad32-efcead57593a",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's face, in deep thought, with..."
+    },
+    {
+      "job_id": "60effd42-76b9-40f1-a682-5775f3c2f7dd",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "a38982ce-5c1d-4997-a9e4-1c2fb8d3bc44",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Anna's face, in deep thought, with..."
+    },
+    {
+      "job_id": "b9895b99-cf03-4cd7-a0c2-088c592ba90f",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "d539edf7-3416-4399-86f2-b889b8aebb72",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A weathered park bench sits empty ..."
+    },
+    {
+      "job_id": "b9895b99-cf03-4cd7-a0c2-088c592ba90f",
+      "workflow": "V9_MULTI",
+      "prompt_id": "cfc9dc4b-7c1f-4e51-a0ee-c6cbd4fc34ec",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A weathered park bench sits empty ..."
+    },
+    {
+      "job_id": "b9895b99-cf03-4cd7-a0c2-088c592ba90f",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "5c519471-e38d-4959-a8ee-d26f8b83b2da",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, A weathered park bench sits empty ..."
+    },
+    {
+      "job_id": "6e2dd6a4-d9e4-4d86-b676-1f94ff50d3d8",
+      "workflow": "A100_CURRENT",
+      "prompt_id": "b426274b-9413-4c78-be1b-79e674d3a6f3",
+      "status": "completed",
+      "generation_time": 56.1,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben’s face, animated and hopeful a..."
+    },
+    {
+      "job_id": "6e2dd6a4-d9e4-4d86-b676-1f94ff50d3d8",
+      "workflow": "V9_MULTI",
+      "prompt_id": "00141b52-64cd-4498-bb72-ed30a061df4c",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben’s face, animated and hopeful a..."
+    },
+    {
+      "job_id": "6e2dd6a4-d9e4-4d86-b676-1f94ff50d3d8",
+      "workflow": "V9_PROGRESSIVE",
+      "prompt_id": "bfc33685-441e-44dc-ae42-9b06da01b7d7",
+      "status": "completed",
+      "generation_time": 26.0,
+      "lora": "SHINCHAN_STYLE_rank128_3000steps.safetensors",
+      "prompt": "SHINCHAN_STYLE, Ben’s face, animated and hopeful a..."
+    }
+  ]
+}

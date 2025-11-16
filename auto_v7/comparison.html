@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTX v7 - BASE vs CARTOON Comparison (Extreme Parameters)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 10px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #b8d4ff;
+        }
+
+        .test-info {
+            background: #1a1a1a;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .test-info h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #252525;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .info-item strong {
+            color: #64B5F6;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .comparison-row {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .param-header {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+
+        .param-header h3 {
+            color: #3498db;
+            margin-bottom: 8px;
+        }
+
+        .param-values {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.95em;
+        }
+
+        .param-values span {
+            background: #34495e;
+            padding: 5px 12px;
+            border-radius: 4px;
+            color: #ecf0f1;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .image-section img {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #444;
+        }
+
+        .video-section {
+            background: #252525;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #333;
+        }
+
+        .video-section.base {
+            border-color: #E91E63;
+        }
+
+        .video-section.cartoon {
+            border-color: #00BCD4;
+        }
+
+        .video-section h4 {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .video-section.base h4 {
+            color: #E91E63;
+        }
+
+        .video-section.cartoon h4 {
+            color: #00BCD4;
+        }
+
+        .video-section video {
+            width: 100%;
+            border-radius: 5px;
+            background: #000;
+        }
+
+        .row-controls {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .row-controls button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .row-controls button:hover {
+            background: #2980b9;
+        }
+
+        .row-controls button:active {
+            background: #21618c;
+        }
+
+        .param-selector {
+            background: #1a1a1a;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border: 2px solid #2c3e50;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .param-selector h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .param-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #252525;
+            border-radius: 8px;
+        }
+
+        .param-btn {
+            background: #2c3e50;
+            border: 2px solid #34495e;
+            color: #ecf0f1;
+            padding: 12px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .param-btn:hover {
+            background: #34495e;
+            border-color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .param-btn.active {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        .param-current {
+            margin-top: 15px;
+            padding: 12px;
+            background: #2c3e50;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            font-size: 0.95em;
+        }
+
+        .param-current strong {
+            color: #3498db;
+        }
+
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .param-selector {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 LTX v7 Extreme Parameter Test - BASE vs CARTOON</h1>
+        <p>Unified Sampler (euler_ancestral) | 24 Parameter Combinations × 4 Images = 192 Videos</p>
+    </div>
+
+    <div class="test-info">
+        <h2>📊 Test Configuration</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>BASE Workflow</strong>
+                15 steps, euler_ancestral<br>
+                STG: 0.01 / 0.98 / [35]
+            </div>
+            <div class="info-item">
+                <strong>CARTOON Workflow</strong>
+                15 steps, euler_ancestral<br>
+                STG: 0.01 / 0.98 / [35]
+            </div>
+            <div class="info-item">
+                <strong>LoRA Strength</strong>
+                1.5, 2.0
+            </div>
+            <div class="info-item">
+                <strong>VAE Timestep</strong>
+                0.3, 0.7
+            </div>
+            <div class="info-item">
+                <strong>VAE Scale</strong>
+                0.3, 0.7
+            </div>
+            <div class="info-item">
+                <strong>Strength</strong>
+                0.75, 0.8, 0.85
+            </div>
+        </div>
+    </div>
+
+    <div class="param-selector">
+        <h3>🎯 Quick Navigation - 24 Parameter Combinations</h3>
+        <div class="param-buttons" id="paramButtons"></div>
+        <div class="param-current" id="paramCurrent">
+            <strong>Current:</strong> Scroll to select a parameter combination
+        </div>
+    </div>
+
+    <div id="comparison-container"></div>
+
+    <script>
+        const BASE_PATH = '/home/minho/comfy/ComfyUI/output/ltx/auto_v7';
+        const IMAGE_PATH = '/home/minho/comfy/ComfyUI/input/ltx_auto_test';
+
+        const IMAGES = [
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_153e5ed9_20251016_091025_2243963.png', shortId: '153e5ed9' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_2d92ac60_20251016_091054_2243963.png', shortId: '2d92ac60' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_391b241d_20251016_091100_2243963.png', shortId: '391b241d' },
+            { name: 'cloud', file: 'moondoors_onesomeshot_api_cloud_5c8c966f_20251016_091022_2243963.png', shortId: '5c8c966f' }
+        ];
+
+        const LORA_STRENGTHS = [1.5, 2.0];
+        const VAE_TIMESTEPS = [0.3, 0.7];
+        const VAE_SCALES = [0.3, 0.7];
+        const STRENGTHS = [0.75, 0.8, 0.85];
+
+        // Match Python f-string float formatting
+        function formatFloat(num) {
+            const str = num.toString();
+            // If integer (like 2.0), add .0 to match Python behavior
+            if (Number.isInteger(num) && !str.includes('.')) {
+                return str + '.0';
+            }
+            return str;
+        }
+
+        // Generate all parameter combinations
+        const PARAMS = [];
+        for (let lora of LORA_STRENGTHS) {
+            for (let timestep of VAE_TIMESTEPS) {
+                for (let scale of VAE_SCALES) {
+                    for (let str of STRENGTHS) {
+                        const loraStr = formatFloat(lora);
+                        const timestepStr = formatFloat(timestep);
+                        const scaleStr = formatFloat(scale);
+                        const strStr = formatFloat(str);
+
+                        PARAMS.push({
+                            id: `lora${loraStr}_t${timestepStr}_s${scaleStr}_str${strStr}`,
+                            lora: lora,
+                            timestep: timestep,
+                            scale: scale,
+                            strength: str
+                        });
+                    }
+                }
+            }
+        }
+
+        function createParamButtons() {
+            const container = document.getElementById('paramButtons');
+            PARAMS.forEach((param, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'param-btn';
+                btn.id = `btn-${idx}`;
+                btn.innerHTML = `#${idx + 1}: L${param.lora} T${param.timestep} S${param.scale} Str${param.strength}`;
+                btn.onclick = () => scrollToParam(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function scrollToParam(idx) {
+            const row = document.getElementById(`row-${idx}`);
+            if (row) {
+                // Remove active class from all buttons
+                document.querySelectorAll('.param-btn').forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                document.getElementById(`btn-${idx}`).classList.add('active');
+
+                // Update current info
+                const param = PARAMS[idx];
+                document.getElementById('paramCurrent').innerHTML = `
+                    <strong>Current:</strong> #${idx + 1} - LoRA: ${param.lora}, VAE Timestep: ${param.timestep}, VAE Scale: ${param.scale}, Strength: ${param.strength}
+                `;
+
+                // Scroll to row with offset for sticky header
+                const yOffset = -120;
+                const y = row.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                window.scrollTo({top: y, behavior: 'smooth'});
+            }
+        }
+
+        function createComparisonRows() {
+            const container = document.getElementById('comparison-container');
+
+            PARAMS.forEach((param, idx) => {
+                const row = document.createElement('div');
+                row.className = 'comparison-row';
+                row.id = `row-${idx}`;
+
+                const paramId = param.id;
+
+                // Create header
+                const header = document.createElement('div');
+                header.className = 'param-header';
+                header.innerHTML = `
+                    <h3>Combination ${idx + 1} / ${PARAMS.length}</h3>
+                    <div class="param-values">
+                        <span>LoRA: ${param.lora}</span>
+                        <span>VAE Timestep: ${param.timestep}</span>
+                        <span>VAE Scale: ${param.scale}</span>
+                        <span>Strength: ${param.strength}</span>
+                    </div>
+                `;
+                row.appendChild(header);
+
+                // Create comparison grids for each image
+                IMAGES.forEach((image, imageIdx) => {
+                    const imageNum = String(imageIdx + 1).padStart(5, '0');
+                    const pairId = `row${idx}_img${imageIdx}`;
+
+                    const grid = document.createElement('div');
+                    grid.className = 'content-grid';
+                    grid.style.marginBottom = '20px';
+
+                    grid.innerHTML = `
+                        <div class="image-section">
+                            <img src="${IMAGE_PATH}/${image.file}" alt="${image.name}"
+                                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23333%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%23666%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22%3EImage Not Found%3C/text%3E%3C/svg%3E'">
+                            <p style="text-align: center; margin-top: 5px; font-size: 0.85em; color: #888;">ID: ${image.shortId}</p>
+                        </div>
+                        <div class="video-section base">
+                            <h4>🔴 BASE (15 steps, euler_ancestral)</h4>
+                            <video controls loop preload="metadata" data-pair="${pairId}" data-row="${idx}">
+                                <source src="${BASE_PATH}/BASE_15STG_${paramId}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="video-section cartoon">
+                            <h4>🔵 CARTOON (15 steps, euler_ancestral)</h4>
+                            <video controls loop preload="metadata" data-pair="${pairId}" data-row="${idx}">
+                                <source src="${BASE_PATH}/CARTOON_15STG_${paramId}_${imageNum}.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div style="grid-column: 1 / -1; text-align: center; margin-top: 10px;">
+                            <button onclick="playPair('${pairId}')" style="padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px;">▶ Play Both</button>
+                            <button onclick="pausePair('${pairId}')" style="padding: 8px 16px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px;">⏸ Pause Both</button>
+                            <button onclick="restartPair('${pairId}')" style="padding: 8px 16px; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 0 5px;">↻ Restart Both</button>
+                        </div>
+                    `;
+
+                    row.appendChild(grid);
+                });
+
+                // Add controls
+                const controls = document.createElement('div');
+                controls.className = 'row-controls';
+                controls.innerHTML = `
+                    <button onclick="playAllInRow(${idx})">▶ Play All in Row</button>
+                    <button onclick="pauseAllInRow(${idx})">⏸ Pause All</button>
+                    <button onclick="resetAllInRow(${idx})">⏮ Reset All</button>
+                `;
+                row.appendChild(controls);
+
+                container.appendChild(row);
+            });
+        }
+
+        // Play both videos in a pair (BASE + CARTOON for one image)
+        function playPair(pairId) {
+            const videos = document.querySelectorAll(`video[data-pair="${pairId}"]`);
+            videos.forEach(video => {
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Play failed:', e));
+            });
+        }
+
+        function pausePair(pairId) {
+            const videos = document.querySelectorAll(`video[data-pair="${pairId}"]`);
+            videos.forEach(video => video.pause());
+        }
+
+        function restartPair(pairId) {
+            const videos = document.querySelectorAll(`video[data-pair="${pairId}"]`);
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Play failed:', e));
+            });
+        }
+
+        // Play all videos in a row (all parameter combinations)
+        function playAllInRow(rowIdx) {
+            const videos = document.querySelectorAll(`video[data-row="${rowIdx}"]`);
+            videos.forEach(video => {
+                video.currentTime = 0;
+                video.play().catch(e => console.log('Play failed:', e));
+            });
+        }
+
+        function pauseAllInRow(rowIdx) {
+            const videos = document.querySelectorAll(`video[data-row="${rowIdx}"]`);
+            videos.forEach(video => video.pause());
+        }
+
+        function resetAllInRow(rowIdx) {
+            const videos = document.querySelectorAll(`video[data-row="${rowIdx}"]`);
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+
+        // Initialize
+        createParamButtons();
+        createComparisonRows();
+
+        console.log(`✅ Loaded ${PARAMS.length} parameter combinations × ${IMAGES.length} images = ${PARAMS.length * IMAGES.length * 2} total videos`);
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "comparison1",
+  "description": "Detailed A100 vs v9 Workflow Comparison (Full)",
+  "date": "2025-10-27",
+  "priority": 2,
+  "files": {
+    "html": 2,
+    "mp4": 108,
+    "json": 2,
+    "js": 1
+  },
+  "size_mb": 62.4,
+  "organized_at": "2025-11-16T12:25:57.637209"
+}

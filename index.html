@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI Workflow Comparisons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #b0b0b0;
+            font-size: 1.2em;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .comparison-card {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 30px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .comparison-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .comparison-card .description {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .comparison-card .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat {
+            background: #0f0f1e;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+            margin-top: 20px;
+        }
+
+        .view-button:hover {
+            opacity: 0.9;
+        }
+
+        .date {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 ComfyUI Workflow Comparisons</h1>
+            <p>Interactive comparison viewers for LTX-Video workflow testing</p>
+        </div>
+
+        <div class="comparison-grid">
+
+            <div class="comparison-card">
+                <h2>
+                    a100_comparison
+                    <span class="priority-badge">⭐ Primary</span>
+                </h2>
+                <div class="description">A100 Production vs v9 Multi vs v9 Progressive Workflow Comparison</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Videos</div>
+                        <div class="stat-value">108</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Size</div>
+                        <div class="stat-value">62.4 MB</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">HTML Files</div>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Data Files</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                </div>
+
+                <a href="a100_comparison/comparison.html" class="view-button">View Comparison →</a>
+
+                <div class="date">Created: 2025-10-27</div>
+            </div>
+
+            <div class="comparison-card">
+                <h2>
+                    comparison1
+                    <span class="priority-badge">Priority 2</span>
+                </h2>
+                <div class="description">Detailed A100 vs v9 Workflow Comparison (Full)</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Videos</div>
+                        <div class="stat-value">108</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Size</div>
+                        <div class="stat-value">62.4 MB</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">HTML Files</div>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Data Files</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                </div>
+
+                <a href="comparison1/comparison.html" class="view-button">View Comparison →</a>
+
+                <div class="date">Created: 2025-10-27</div>
+            </div>
+
+            <div class="comparison-card">
+                <h2>
+                    auto_v9_combined
+                    <span class="priority-badge">Priority 3</span>
+                </h2>
+                <div class="description">v9 Combined Phase Testing</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Videos</div>
+                        <div class="stat-value">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Size</div>
+                        <div class="stat-value">0.0 MB</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">HTML Files</div>
+                        <div class="stat-value">1</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Data Files</div>
+                        <div class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <a href="auto_v9_combined/comparison.html" class="view-button">View Comparison →</a>
+
+                <div class="date">Created: 2025-10-26</div>
+            </div>
+
+            <div class="comparison-card">
+                <h2>
+                    auto_v7
+                    <span class="priority-badge">Priority 4</span>
+                </h2>
+                <div class="description">Extreme Parameters Testing (24 combinations)</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Videos</div>
+                        <div class="stat-value">192</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Size</div>
+                        <div class="stat-value">123.1 MB</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">HTML Files</div>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Data Files</div>
+                        <div class="stat-value">1</div>
+                    </div>
+                </div>
+
+                <a href="auto_v7/comparison.html" class="view-button">View Comparison →</a>
+
+                <div class="date">Created: 2025-10-23</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
